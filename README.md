@@ -9,6 +9,8 @@ The official implementation of SoundReactor: Frame-level Streaming Video-to-Audi
 [Inference](docs/inference/README.md) |
 [Evaluation toolkit](https://github.com/SonyResearch/soundreactor_v2a_eval)
 
+Contanct: Koichi Saito: koichi.saito@sony.com
+
 ## Demo video
 
 https://github.com/user-attachments/assets/7f05d42c-f53b-4223-818c-35e481bc9727
