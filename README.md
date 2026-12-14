@@ -11,7 +11,7 @@ The official implementation of SoundReactor: Frame-level Streaming Video-to-Audi
 
 ## Demo video
 
-<video src="asset/SoundReactor_public_demo.mp4" controls playsinline preload="metadata" width="800"></video>
+https://github.com/user-attachments/assets/7f05d42c-f53b-4223-818c-35e481bc9727
 
 
 ## Installation
