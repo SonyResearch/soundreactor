@@ -1,0 +1,1227 @@
+{
+  "validation_date_utc": "2026-12-01",
+  "status": "passed_with_documented_limits",
+  "environment": {
+    "python": "3.10.16",
+    "torch": "2.5.1+cu121",
+    "gpu": "NVIDIA H100 PCIe",
+    "runtime_lock_packages_verified": 136,
+    "pip_check": "passed",
+    "source_isolated": true,
+    "system_site_packages": false,
+    "user_site_enabled": false,
+    "construction": "New isolated venv seeded with hardlinked package payloads from a previously lock-verified clean venv; three missing pinned training dependencies installed into the new venv. Not a second full network reinstall.",
+    "docker_build_or_execution_performed": false,
+    "combined_runtime_training_test_pins_verified": 140
+  },
+  "cpu": {
+    "passed": 112,
+    "isolation_violations": [],
+    "cuda_initialized": false
+  },
+  "preprocessing": {
+    "raw_extraction": "passed",
+    "clips_per_dataset": 2,
+    "seconds_per_clip": 8,
+    "reused_transform_pack": "passed",
+    "fitted_transform_pack": "passed",
+    "formats": [
+      "files",
+      "webdataset"
+    ],
+    "published_transforms_replaced": false,
+    "training_used_reused_transforms": true,
+    "fitted": {
+      "ogame": {
+        "components": 59,
+        "samples": 2,
+        "finite": true,
+        "normalization_checked": true,
+        "files_webdataset_exact_parity": true
+      },
+      "vggsound": {
+        "components": 146,
+        "samples": 2,
+        "finite": true,
+        "normalization_checked": true,
+        "files_webdataset_exact_parity": true
+      }
+    }
+  },
+  "training": {
+    "ogame": {
+      "stage1": {
+        "status": "passed",
+        "updates_before_resume": 2,
+        "updates_after_resume": 1,
+        "final_updates": 3,
+        "batch_per_gpu": 1,
+        "duration": 8.0,
+        "precision": "bf16",
+        "backend": "webdataset",
+        "workers": 0,
+        "noise_aug_max": 0.3,
+        "metrics": {
+          "loss": 3.3212296962738037,
+          "loss_finite": true,
+          "gradient_norm": 7.357113838195801,
+          "gradient_finite": true,
+          "learning_rate": 3.0000000000000004e-07
+        },
+        "rng_resume": {
+          "python": true,
+          "numpy": true,
+          "torch_cpu": true,
+          "cuda_devices": 1,
+          "process_index": 0,
+          "accelerator_step": 0
+        },
+        "finite_model_ema_optimizer": true,
+        "changed_weight_or_bias_tensors": 197,
+        "optimizer_steps": [
+          3
+        ],
+        "scheduler_last_epoch": 3
+      },
+      "stage2": {
+        "status": "passed",
+        "updates_before_resume": 2,
+        "updates_after_resume": 1,
+        "final_updates": 3,
+        "batch_per_gpu": 1,
+        "duration": 8.0,
+        "precision": "bf16",
+        "backend": "webdataset",
+        "workers": 0,
+        "noise_aug_max": 0.3,
+        "metrics": {
+          "loss": 104.35677337646484,
+          "loss_finite": true,
+          "gradient_norm": 129.61489868164062,
+          "gradient_finite": true,
+          "learning_rate": 3.0000000000000004e-07
+        },
+        "rng_resume": {
+          "python": true,
+          "numpy": true,
+          "torch_cpu": true,
+          "cuda_devices": 1,
+          "process_index": 0,
+          "accelerator_step": 0
+        },
+        "finite_model_ema_optimizer": true,
+        "changed_weight_or_bias_tensors": 194,
+        "optimizer_steps": [
+          3
+        ],
+        "scheduler_last_epoch": 3
+      }
+    },
+    "vggsound": {
+      "stage1": {
+        "status": "passed",
+        "updates_before_resume": 2,
+        "updates_after_resume": 1,
+        "final_updates": 3,
+        "batch_per_gpu": 1,
+        "duration": 8.0,
+        "precision": "bf16",
+        "backend": "files",
+        "workers": 2,
+        "noise_aug_max": 0.8,
+        "metrics": {
+          "loss": 3.3699276447296143,
+          "loss_finite": true,
+          "gradient_norm": 10.329625129699707,
+          "gradient_finite": true,
+          "learning_rate": 6e-08
+        },
+        "rng_resume": {
+          "python": true,
+          "numpy": true,
+          "torch_cpu": true,
+          "cuda_devices": 1,
+          "process_index": 0,
+          "accelerator_step": 0
+        },
+        "finite_model_ema_optimizer": true,
+        "changed_weight_or_bias_tensors": 163,
+        "optimizer_steps": [
+          3
+        ],
+        "scheduler_last_epoch": 3
+      },
+      "stage2": {
+        "status": "passed",
+        "updates_before_resume": 2,
+        "updates_after_resume": 1,
+        "final_updates": 3,
+        "batch_per_gpu": 1,
+        "duration": 8.0,
+        "precision": "bf16",
+        "backend": "files",
+        "workers": 2,
+        "noise_aug_max": 0.3,
+        "metrics": {
+          "loss": 98.09403228759766,
+          "loss_finite": true,
+          "gradient_norm": 190.6812286376953,
+          "gradient_finite": true,
+          "learning_rate": 6e-08
+        },
+        "rng_resume": {
+          "python": true,
+          "numpy": true,
+          "torch_cpu": true,
+          "cuda_devices": 1,
+          "process_index": 0,
+          "accelerator_step": 0
+        },
+        "finite_model_ema_optimizer": true,
+        "changed_weight_or_bias_tensors": 158,
+        "optimizer_steps": [
+          3
+        ],
+        "scheduler_last_epoch": 3
+      }
+    }
+  },
+  "two_gpu_zero2": {
+    "status": "passed",
+    "dataset": "ogame",
+    "precision": "bf16",
+    "lookahead": 0,
+    "world_size": 2,
+    "native_environment": true,
+    "docker_execution": false,
+    "stages": {
+      "stage1_step2": {
+        "steps": 2,
+        "metrics": {
+          "loss": 3.53125,
+          "loss_finite": true,
+          "gradient_norm": 6.429873466491699,
+          "gradient_finite": true,
+          "learning_rate": 2.0000000000000002e-07
+        },
+        "rng_resume": null,
+        "backend": "files",
+        "finite_model_ema_optimizer": true,
+        "optimizer_shard_steps": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "rng_ranks": [
+          0,
+          1
+        ],
+        "scheduler_last_epoch": 2,
+        "engine_global_steps": 2,
+        "changed_weight_or_bias_tensors": null
+      },
+      "stage2_step2": {
+        "steps": 2,
+        "metrics": {
+          "loss": 108.5,
+          "loss_finite": true,
+          "gradient_norm": 114.63628387451172,
+          "gradient_finite": true,
+          "learning_rate": 2.0000000000000002e-07
+        },
+        "rng_resume": null,
+        "backend": "webdataset",
+        "finite_model_ema_optimizer": true,
+        "optimizer_shard_steps": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "rng_ranks": [
+          0,
+          1
+        ],
+        "scheduler_last_epoch": 2,
+        "engine_global_steps": 2,
+        "changed_weight_or_bias_tensors": null
+      },
+      "stage2_step3": {
+        "steps": 3,
+        "metrics": {
+          "loss": 110.0,
+          "loss_finite": true,
+          "gradient_norm": 112.21094512939453,
+          "gradient_finite": true,
+          "learning_rate": 3.0000000000000004e-07
+        },
+        "rng_resume": {
+          "python": true,
+          "numpy": true,
+          "torch_cpu": true,
+          "cuda_devices": 2,
+          "process_index": 0,
+          "accelerator_step": 0
+        },
+        "backend": "webdataset",
+        "finite_model_ema_optimizer": true,
+        "optimizer_shard_steps": [
+          [
+            3
+          ],
+          [
+            3
+          ]
+        ],
+        "rng_ranks": [
+          0,
+          1
+        ],
+        "scheduler_last_epoch": 3,
+        "engine_global_steps": 3,
+        "changed_weight_or_bias_tensors": 149
+      }
+    }
+  },
+  "resume_comparison": {
+    "dataset": "ogame",
+    "comparison_method": "Exact tensor equality and maximum absolute element difference; relative RMS is computed over the tensors that differ, omitting equal tensors from numerator and denominator.",
+    "stages": {
+      "stage1": {
+        "comparisons": {
+          "model_0000003.pt": {
+            "tensors": 211,
+            "equal_tensors": 49,
+            "max_abs_difference": 1.1920928955078125e-07,
+            "bitwise_equal": false,
+            "relative_rms_difference_over_changed_tensors": 5.735992685721677e-09
+          },
+          "ema_0000003.pt": {
+            "tensors": 211,
+            "equal_tensors": 71,
+            "max_abs_difference": 7.450580596923828e-09,
+            "bitwise_equal": false,
+            "relative_rms_difference_over_changed_tensors": 6.075880046394747e-11
+          },
+          "0000003.pt/optimizer.bin": {
+            "tensors": 627,
+            "equal_tensors": 223,
+            "max_abs_difference": 3.322027623653412e-06,
+            "bitwise_equal": false,
+            "relative_rms_difference_over_changed_tensors": 0.00041860938553268517
+          }
+        },
+        "final_metrics": {
+          "uninterrupted": {
+            "loss": 3.3212292194366455,
+            "loss_finite": true,
+            "gradient_norm": 7.357056617736816,
+            "gradient_finite": true,
+            "learning_rate": 3.0000000000000004e-07
+          },
+          "resumed": {
+            "loss": 3.3212296962738037,
+            "loss_finite": true,
+            "gradient_norm": 7.357113838195801,
+            "gradient_finite": true,
+            "learning_rate": 3.0000000000000004e-07
+          }
+        }
+      },
+      "stage2": {
+        "comparisons": {
+          "model_0000003.pt": {
+            "tensors": 209,
+            "equal_tensors": 31,
+            "max_abs_difference": 1.1920928955078125e-07,
+            "bitwise_equal": false,
+            "relative_rms_difference_over_changed_tensors": 1.1149584395013805e-08
+          },
+          "ema_0000003.pt": {
+            "tensors": 209,
+            "equal_tensors": 72,
+            "max_abs_difference": 3.725290298461914e-09,
+            "bitwise_equal": false,
+            "relative_rms_difference_over_changed_tensors": 9.591365434712651e-11
+          },
+          "0000003.pt/optimizer.bin": {
+            "tensors": 612,
+            "equal_tensors": 210,
+            "max_abs_difference": 3.0298251658678055e-06,
+            "bitwise_equal": false,
+            "relative_rms_difference_over_changed_tensors": 0.0007923340464050983
+          }
+        },
+        "final_metrics": {
+          "uninterrupted": {
+            "loss": 104.35677337646484,
+            "loss_finite": true,
+            "gradient_norm": 129.61097717285156,
+            "gradient_finite": true,
+            "learning_rate": 3.0000000000000004e-07
+          },
+          "resumed": {
+            "loss": 104.35677337646484,
+            "loss_finite": true,
+            "gradient_norm": 129.61489868164062,
+            "gradient_finite": true,
+            "learning_rate": 3.0000000000000004e-07
+          }
+        }
+      }
+    }
+  },
+  "portable_asset_equality": {
+    "ogame": {
+      "model": {
+        "exact_tensor_equality": true,
+        "tensor_count": 209,
+        "tensor_elements": 315167680,
+        "dtype_counts": {
+          "torch.bfloat16": 209
+        }
+      },
+      "ema": {
+        "exact_tensor_equality": true,
+        "tensor_count": 209,
+        "tensor_elements": 315167680,
+        "dtype_counts": {
+          "torch.float32": 209
+        }
+      },
+      "vae": {
+        "exact_tensor_equality": true,
+        "tensor_count": 365,
+        "tensor_elements": 150345346,
+        "dtype_counts": {
+          "torch.float32": 365
+        }
+      },
+      "dino_weights": {
+        "exact_tensor_equality": true,
+        "tensor_count": 176,
+        "tensor_elements": 22058112,
+        "dtype_counts": {
+          "torch.float32": 176
+        }
+      },
+      "pca": {
+        "serialized_bytes_equal": true
+      },
+      "stats": {
+        "serialized_bytes_equal": true
+      }
+    },
+    "vggsound": {
+      "model": {
+        "exact_tensor_equality": true,
+        "tensor_count": 221,
+        "tensor_elements": 336368576,
+        "dtype_counts": {
+          "torch.bfloat16": 221
+        }
+      },
+      "ema": {
+        "exact_tensor_equality": true,
+        "tensor_count": 221,
+        "tensor_elements": 336368576,
+        "dtype_counts": {
+          "torch.float32": 221
+        }
+      },
+      "vae": {
+        "exact_tensor_equality": true,
+        "tensor_count": 365,
+        "tensor_elements": 150345346,
+        "dtype_counts": {
+          "torch.float32": 365
+        }
+      },
+      "dino_weights": {
+        "shared_with": "ogame/dino_weights",
+        "exact_tensor_equality": true
+      },
+      "pca": {
+        "serialized_bytes_equal": true
+      },
+      "stats": {
+        "serialized_bytes_equal": true
+      }
+    }
+  },
+  "cached_inference_backend_parity": {
+    "ogame": {
+      "dataset": "ogame",
+      "duration_seconds": 1,
+      "nfe": 1,
+      "decoder_cuda_graph": false,
+      "warmup": 1,
+      "single_runtime_instance": true,
+      "input_video_bitwise_equal": true,
+      "input_audio_bitwise_equal": true,
+      "checkpoint_strict_load": true,
+      "vae_strict_load": true,
+      "original_exported_asset_tensor_equality": true,
+      "torch": "2.5.1+cu121",
+      "cudnn": 90100,
+      "cudnn_benchmark": true,
+      "cudnn_deterministic": false,
+      "head_calls": {
+        "files": 30,
+        "webdataset": 30,
+        "files_repeat": 30
+      },
+      "waveform_shape": [
+        1,
+        2,
+        48000
+      ],
+      "comparisons": {
+        "webdataset": {
+          "latents_bitwise_equal": true,
+          "waveforms_bitwise_equal": true,
+          "max_abs_diff": 0.0,
+          "rms_diff": 0.0
+        },
+        "files_repeat": {
+          "latents_bitwise_equal": true,
+          "waveforms_bitwise_equal": true,
+          "max_abs_diff": 0.0,
+          "rms_diff": 0.0
+        }
+      }
+    },
+    "vggsound": {
+      "dataset": "vggsound",
+      "duration_seconds": 1,
+      "nfe": 1,
+      "decoder_cuda_graph": false,
+      "warmup": 1,
+      "single_runtime_instance": true,
+      "input_video_bitwise_equal": true,
+      "input_audio_bitwise_equal": true,
+      "checkpoint_strict_load": true,
+      "vae_strict_load": true,
+      "original_exported_asset_tensor_equality": true,
+      "torch": "2.5.1+cu121",
+      "cudnn": 90100,
+      "cudnn_benchmark": true,
+      "cudnn_deterministic": false,
+      "head_calls": {
+        "files": 30,
+        "webdataset": 30,
+        "files_repeat": 30
+      },
+      "waveform_shape": [
+        1,
+        2,
+        48000
+      ],
+      "comparisons": {
+        "webdataset": {
+          "latents_bitwise_equal": true,
+          "waveforms_bitwise_equal": true,
+          "max_abs_diff": 0.0,
+          "rms_diff": 0.0
+        },
+        "files_repeat": {
+          "latents_bitwise_equal": true,
+          "waveforms_bitwise_equal": true,
+          "max_abs_diff": 0.0,
+          "rms_diff": 0.0
+        }
+      }
+    }
+  },
+  "streaming": {
+    "measured_runs": 20,
+    "full_clip_warmups": 20,
+    "duration_seconds": 16,
+    "frames_per_run": 480,
+    "repeats_per_case": 1,
+    "all_waveforms_finite": true,
+    "warmup_head_calls_match_nfe": true,
+    "input_source": "One OGameData video for both models; VGGSound run is a cross-dataset execution/speed check.",
+    "timing_scope": "Predecoded CPU frames to completed GPU waveform, including setup, first frame and finalization. Excludes model load, warmup, video file decoding, output CPU copy and file I/O.",
+    "measurements": [
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "ogame",
+        "mode": "breakdown",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 15.50529892416671,
+        "mean_rtf": 0.9690811827604193,
+        "mean_ttfa_ms": 37.166367284953594,
+        "min_ttfa_ms": 37.166367284953594,
+        "max_ttfa_ms": 37.166367284953594,
+        "mean_setup_ms": 2.8809993527829647,
+        "mean_finalize_ms": 0.3062211908400059,
+        "frame_mean_ms": 32.29071195334351,
+        "frame_p95_ms": 33.87768222019076,
+        "frame_deadline_miss_fraction": 0.11666666666666667,
+        "input_decode_s": 11.081885315012187,
+        "before_ar_mean_ms": 9.457680826502232,
+        "before_ar_p95_ms": 9.569335309788585,
+        "ar_mean_ms": 16.20167024375405,
+        "ar_p95_ms": 17.45376165490597,
+        "diffusion_mean_ms": 1.7447151874269669,
+        "diffusion_p95_ms": 1.949012721888721,
+        "vae_mean_ms": 4.832800760050304,
+        "vae_p95_ms": 5.436842376366258
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "ogame",
+        "mode": "breakdown",
+        "nfe": 2,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 16.221471744123846,
+        "mean_rtf": 1.0138419840077404,
+        "mean_ttfa_ms": 37.910211365669966,
+        "min_ttfa_ms": 37.910211365669966,
+        "max_ttfa_ms": 37.910211365669966,
+        "mean_setup_ms": 2.9203789308667183,
+        "mean_finalize_ms": 0.29114075005054474,
+        "frame_mean_ms": 33.78260691242758,
+        "frame_p95_ms": 35.458978242240846,
+        "frame_deadline_miss_fraction": 0.6666666666666666,
+        "input_decode_s": 11.081885315012187,
+        "before_ar_mean_ms": 9.462895837107984,
+        "before_ar_p95_ms": 9.55965225584805,
+        "ar_mean_ms": 16.219431052256066,
+        "ar_p95_ms": 17.36619479488581,
+        "diffusion_mean_ms": 3.1574050546623766,
+        "diffusion_p95_ms": 3.5496475640684366,
+        "vae_mean_ms": 4.88756106448515,
+        "vae_p95_ms": 5.537734250538051
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "ogame",
+        "mode": "breakdown",
+        "nfe": 4,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 18.08274850482121,
+        "mean_rtf": 1.1301717815513257,
+        "mean_ttfa_ms": 38.02187414839864,
+        "min_ttfa_ms": 38.02187414839864,
+        "max_ttfa_ms": 38.02187414839864,
+        "mean_setup_ms": 2.513783983886242,
+        "mean_finalize_ms": 0.2972199581563473,
+        "frame_mean_ms": 37.65972952824086,
+        "frame_p95_ms": 39.85428099986166,
+        "frame_deadline_miss_fraction": 1.0,
+        "input_decode_s": 11.081885315012187,
+        "before_ar_mean_ms": 9.583318521617912,
+        "before_ar_p95_ms": 9.705236926674843,
+        "ar_mean_ms": 16.698330147967983,
+        "ar_p95_ms": 18.1645633187145,
+        "diffusion_mean_ms": 6.077484035631642,
+        "diffusion_p95_ms": 6.826766347512603,
+        "vae_mean_ms": 5.243111781116265,
+        "vae_p95_ms": 5.857507209293544
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "ogame",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 13.857731736265123,
+        "mean_rtf": 0.8661082335165702,
+        "mean_ttfa_ms": 31.63312701508403,
+        "min_ttfa_ms": 31.63312701508403,
+        "max_ttfa_ms": 31.63312701508403,
+        "mean_setup_ms": 2.791699953377247,
+        "mean_finalize_ms": 0.253790058195591,
+        "frame_mean_ms": 28.860371266879763,
+        "frame_p95_ms": 30.55267164018005,
+        "frame_deadline_miss_fraction": 0.0,
+        "input_decode_s": 11.081885315012187,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "ogame",
+        "mode": "e2e",
+        "nfe": 2,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 14.633194149006158,
+        "mean_rtf": 0.9145746343128849,
+        "mean_ttfa_ms": 33.32205396145582,
+        "min_ttfa_ms": 33.32205396145582,
+        "max_ttfa_ms": 33.32205396145582,
+        "mean_setup_ms": 2.858703024685383,
+        "mean_finalize_ms": 0.29852939769625664,
+        "frame_mean_ms": 30.475650800508447,
+        "frame_p95_ms": 32.08144886884838,
+        "frame_deadline_miss_fraction": 0.010416666666666666,
+        "input_decode_s": 11.081885315012187,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "ogame",
+        "mode": "e2e",
+        "nfe": 4,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 15.777452684007585,
+        "mean_rtf": 0.9860907927504741,
+        "mean_ttfa_ms": 36.462062038481236,
+        "min_ttfa_ms": 36.462062038481236,
+        "max_ttfa_ms": 36.462062038481236,
+        "mean_setup_ms": 2.860249951481819,
+        "mean_finalize_ms": 0.3040689043700695,
+        "frame_mean_ms": 32.8597112869223,
+        "frame_p95_ms": 34.26367694046348,
+        "frame_deadline_miss_fraction": 0.2604166666666667,
+        "input_decode_s": 11.081885315012187,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "none_graph_nfe1",
+        "dataset": "ogame",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": true,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 12.662955488078296,
+        "mean_rtf": 0.7914347180048935,
+        "mean_ttfa_ms": 43.575541116297245,
+        "min_ttfa_ms": 43.575541116297245,
+        "max_ttfa_ms": 43.575541116297245,
+        "mean_setup_ms": 11.683454271405935,
+        "mean_finalize_ms": 0.8486560545861721,
+        "frame_mean_ms": 26.351575620356016,
+        "frame_p95_ms": 27.292707073502243,
+        "frame_deadline_miss_fraction": 0.0020833333333333333,
+        "input_decode_s": 10.373575247824192,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "ntk_eager_nfe1",
+        "dataset": "ogame",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "ntk",
+        "extension_factor": 2.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 13.457392294891179,
+        "mean_rtf": 0.8410870184306987,
+        "mean_ttfa_ms": 30.20124090835452,
+        "min_ttfa_ms": 30.20124090835452,
+        "max_ttfa_ms": 30.20124090835452,
+        "mean_setup_ms": 2.6004668325185776,
+        "mean_finalize_ms": 0.26499107480049133,
+        "frame_mean_ms": 28.026819858738843,
+        "frame_p95_ms": 29.48046862147748,
+        "frame_deadline_miss_fraction": 0.0,
+        "input_decode_s": 14.65362920705229,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "pi_eager_nfe1",
+        "dataset": "ogame",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "pi",
+        "extension_factor": 2.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 13.587666328065097,
+        "mean_rtf": 0.8492291455040686,
+        "mean_ttfa_ms": 31.426392029970884,
+        "min_ttfa_ms": 31.426392029970884,
+        "max_ttfa_ms": 31.426392029970884,
+        "mean_setup_ms": 2.608479931950569,
+        "mean_finalize_ms": 0.256621278822422,
+        "frame_mean_ms": 28.298050655090872,
+        "frame_p95_ms": 29.92706256918608,
+        "frame_deadline_miss_fraction": 0.00625,
+        "input_decode_s": 12.039805584121495,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "swa_eager_nfe1",
+        "dataset": "ogame",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "swa",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 18.54858185024932,
+        "mean_rtf": 1.1592863656405825,
+        "mean_ttfa_ms": 43.860961217433214,
+        "min_ttfa_ms": 43.860961217433214,
+        "max_ttfa_ms": 43.860961217433214,
+        "mean_setup_ms": 3.282845951616764,
+        "mean_finalize_ms": 0.2540792338550091,
+        "frame_mean_ms": 38.63207689622262,
+        "frame_p95_ms": 40.49037960357964,
+        "frame_deadline_miss_fraction": 1.0,
+        "input_decode_s": 10.929346449673176,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "vggsound",
+        "mode": "breakdown",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 15.36674079298973,
+        "mean_rtf": 0.9604212995618582,
+        "mean_ttfa_ms": 37.39189589396119,
+        "min_ttfa_ms": 37.39189589396119,
+        "max_ttfa_ms": 37.39189589396119,
+        "mean_setup_ms": 3.2374877482652664,
+        "mean_finalize_ms": 0.3434079699218273,
+        "frame_mean_ms": 32.00049269168327,
+        "frame_p95_ms": 33.95405528135598,
+        "frame_deadline_miss_fraction": 0.1125,
+        "input_decode_s": 14.84587077703327,
+        "before_ar_mean_ms": 6.729683778636779,
+        "before_ar_p95_ms": 6.8297503516077995,
+        "ar_mean_ms": 17.927295765063416,
+        "ar_p95_ms": 19.373288494534787,
+        "diffusion_mean_ms": 1.9482543769602974,
+        "diffusion_p95_ms": 2.182618551887572,
+        "vae_mean_ms": 5.337616215304782,
+        "vae_p95_ms": 6.028543622232974
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "vggsound",
+        "mode": "breakdown",
+        "nfe": 2,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 18.904636767692864,
+        "mean_rtf": 1.181539797980804,
+        "mean_ttfa_ms": 38.89952786266804,
+        "min_ttfa_ms": 38.89952786266804,
+        "max_ttfa_ms": 38.89952786266804,
+        "mean_setup_ms": 4.176908638328314,
+        "mean_finalize_ms": 0.37518609315156937,
+        "frame_mean_ms": 39.36660998442676,
+        "frame_p95_ms": 45.99676067009568,
+        "frame_deadline_miss_fraction": 0.81875,
+        "input_decode_s": 14.84587077703327,
+        "before_ar_mean_ms": 7.322539821810399,
+        "before_ar_p95_ms": 8.04074052721262,
+        "ar_mean_ms": 21.32975223842853,
+        "ar_p95_ms": 25.41808565147221,
+        "diffusion_mean_ms": 4.16126612011188,
+        "diffusion_p95_ms": 4.9422214506193995,
+        "vae_mean_ms": 6.483190079840521,
+        "vae_p95_ms": 7.690394902601838
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "vggsound",
+        "mode": "breakdown",
+        "nfe": 4,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 17.49807025725022,
+        "mean_rtf": 1.0936293910781387,
+        "mean_ttfa_ms": 40.56314518675208,
+        "min_ttfa_ms": 40.56314518675208,
+        "max_ttfa_ms": 40.56314518675208,
+        "mean_setup_ms": 3.1794048845767975,
+        "mean_finalize_ms": 0.38168998435139656,
+        "frame_mean_ms": 36.439617330324836,
+        "frame_p95_ms": 38.77035437617451,
+        "frame_deadline_miss_fraction": 1.0,
+        "input_decode_s": 14.84587077703327,
+        "before_ar_mean_ms": 6.813069649312335,
+        "before_ar_p95_ms": 6.969678751192987,
+        "ar_mean_ms": 17.71678937851296,
+        "ar_p95_ms": 19.110958953388035,
+        "diffusion_mean_ms": 6.42334799534486,
+        "diffusion_p95_ms": 7.196778082288802,
+        "vae_mean_ms": 5.428671432309784,
+        "vae_p95_ms": 6.051083258353174
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "vggsound",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 12.160093611106277,
+        "mean_rtf": 0.7600058506941423,
+        "mean_ttfa_ms": 27.934594079852104,
+        "min_ttfa_ms": 27.934594079852104,
+        "max_ttfa_ms": 27.934594079852104,
+        "mean_setup_ms": 2.5095720775425434,
+        "mean_finalize_ms": 0.25055278092622757,
+        "frame_mean_ms": 25.324098645554233,
+        "frame_p95_ms": 26.936799078248438,
+        "frame_deadline_miss_fraction": 0.0,
+        "input_decode_s": 14.84587077703327,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "vggsound",
+        "mode": "e2e",
+        "nfe": 2,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 16.363322355784476,
+        "mean_rtf": 1.0227076472365297,
+        "mean_ttfa_ms": 47.96080896630883,
+        "min_ttfa_ms": 47.96080896630883,
+        "max_ttfa_ms": 47.96080896630883,
+        "mean_setup_ms": 4.037695936858654,
+        "mean_finalize_ms": 0.37658168002963066,
+        "frame_mean_ms": 34.07674828583064,
+        "frame_p95_ms": 45.10241427924484,
+        "frame_deadline_miss_fraction": 0.26666666666666666,
+        "input_decode_s": 14.84587077703327,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "none_eager_nfe124",
+        "dataset": "vggsound",
+        "mode": "e2e",
+        "nfe": 4,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 16.87819595588371,
+        "mean_rtf": 1.054887247242732,
+        "mean_ttfa_ms": 37.710173055529594,
+        "min_ttfa_ms": 37.710173055529594,
+        "max_ttfa_ms": 37.710173055529594,
+        "mean_setup_ms": 3.158541861921549,
+        "mean_finalize_ms": 0.3143651410937309,
+        "frame_mean_ms": 35.15158291653885,
+        "frame_p95_ms": 37.12130559142679,
+        "frame_deadline_miss_fraction": 0.9666666666666667,
+        "input_decode_s": 14.84587077703327,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "none_graph_nfe1",
+        "dataset": "vggsound",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": true,
+        "context_mode": "none",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 11.158443448599428,
+        "mean_rtf": 0.6974027155374642,
+        "mean_ttfa_ms": 35.61488073319197,
+        "min_ttfa_ms": 35.61488073319197,
+        "max_ttfa_ms": 35.61488073319197,
+        "mean_setup_ms": 9.705590549856424,
+        "mean_finalize_ms": 0.8305567316710949,
+        "frame_mean_ms": 23.22183304252879,
+        "frame_p95_ms": 23.976308270357542,
+        "frame_deadline_miss_fraction": 0.0020833333333333333,
+        "input_decode_s": 14.859515456017107,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "ntk_eager_nfe1",
+        "dataset": "vggsound",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "ntk",
+        "extension_factor": 2.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 13.168759588617831,
+        "mean_rtf": 0.8230474742886145,
+        "mean_ttfa_ms": 30.411298852413893,
+        "min_ttfa_ms": 30.411298852413893,
+        "max_ttfa_ms": 30.411298852413893,
+        "mean_setup_ms": 2.693021669983864,
+        "mean_finalize_ms": 0.28849486261606216,
+        "frame_mean_ms": 27.425459323179286,
+        "frame_p95_ms": 27.89609436877072,
+        "frame_deadline_miss_fraction": 0.0,
+        "input_decode_s": 10.494652898982167,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "pi_eager_nfe1",
+        "dataset": "vggsound",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "pi",
+        "extension_factor": 2.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 12.519812846090645,
+        "mean_rtf": 0.7824883028806653,
+        "mean_ttfa_ms": 30.92093812301755,
+        "min_ttfa_ms": 30.92093812301755,
+        "max_ttfa_ms": 30.92093812301755,
+        "mean_setup_ms": 2.778576221317053,
+        "mean_finalize_ms": 0.2615400590002537,
+        "frame_mean_ms": 26.07336978641494,
+        "frame_p95_ms": 28.749609738588063,
+        "frame_deadline_miss_fraction": 0.05,
+        "input_decode_s": 8.804717945400625,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      },
+      {
+        "case": "swa_eager_nfe1",
+        "dataset": "vggsound",
+        "mode": "e2e",
+        "nfe": 1,
+        "repeats": 1,
+        "decoder_cuda_graph": false,
+        "context_mode": "swa",
+        "extension_factor": 1.0,
+        "duration_seconds": 16.0,
+        "frames_per_run": 480,
+        "mean_wall_s": 20.154512559995055,
+        "mean_rtf": 1.259657034999691,
+        "mean_ttfa_ms": 37.640922237187624,
+        "min_ttfa_ms": 37.640922237187624,
+        "max_ttfa_ms": 37.640922237187624,
+        "mean_setup_ms": 2.974045928567648,
+        "mean_finalize_ms": 0.5591087974607944,
+        "frame_mean_ms": 41.97719695415193,
+        "frame_p95_ms": 54.126368439756334,
+        "frame_deadline_miss_fraction": 1.0,
+        "input_decode_s": 8.032454209402204,
+        "before_ar_mean_ms": null,
+        "before_ar_p95_ms": null,
+        "ar_mean_ms": null,
+        "ar_p95_ms": null,
+        "diffusion_mean_ms": null,
+        "diffusion_p95_ms": null,
+        "vae_mean_ms": null,
+        "vae_p95_ms": null
+      }
+    ]
+  },
+  "lookahead": "Code and CPU tests only; no positive-lookahead GPU execution or quality evaluation.",
+  "limits": [
+    "Three-update training checks do not establish convergence or paper-metric reproduction.",
+    "Resume restores explicit RNG and progress; worker prefetch is not serialized and BF16 execution is not bitwise reproducible.",
+    "Fixed-profile inference is validated with released transforms, not arbitrary newly fitted models.",
+    "Shared-server single-repeat timings are functional checks, not dedicated-hardware performance estimates.",
+    "No new listening study, dataset-wide generation evaluation, or long-duration quality guarantee.",
+    "Docker image build and execution were unavailable on this server.",
+    "Authors must still supply the original-code/weight license and distribution location."
+  ],
+  "vae_naming_update": {
+    "date_utc": "2026-12-01",
+    "previous_cpu_test_count": 96,
+    "cpu_tests_passed": 109,
+    "vae_environment_construction": "passed",
+    "real_asset_path_compatibility": {
+      "ogame": "passed",
+      "vggsound": "passed"
+    },
+    "canonical_asset_keys": [
+      "vae",
+      "vae_config"
+    ],
+    "exported_filenames": [
+      "vae.ckpt",
+      "vae_config.json"
+    ],
+    "legacy_input_aliases_supported": true,
+    "model_architecture_or_weights_changed": false,
+    "gpu_tests_repeated_for_naming_change": false
+  },
+  "shared_environment_update": {
+    "date_utc": "2026-12-01",
+    "docker_image": "soundreactor:cu121",
+    "installer": "scripts/install_environment.py",
+    "verifier": "docker/verify_environment.py",
+    "same_interpreter_for_all_dependency_groups": true,
+    "requirements_pins_changed": false,
+    "cpu_tests_passed": 112,
+    "combined_pinned_packages_verified": 140,
+    "pip_check": "passed",
+    "shared_verifier_status": "passed",
+    "shared_verifier_scopes": [
+      "inference",
+      "training",
+      "test"
+    ],
+    "cuda_initialized_by_cpu_verifier": false,
+    "installer_dry_run_and_subprocess_contract_tests": "passed",
+    "installer_full_reinstall_performed": false,
+    "validation_environment": "Existing isolated native venv with all shared dependencies installed.",
+    "docker_image_build_or_execution_performed": false
+  }
+}

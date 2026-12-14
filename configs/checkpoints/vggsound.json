@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "dataset": "vggsound",
+  "original_duration_seconds": 8.0,
+  "fps": 30,
+  "sample_rate": 48000,
+  "torch_threads": 4,
+  "input": {
+    "width": 640,
+    "height": 360
+  },
+  "model_precision": "bfloat16",
+  "vae_config": "src/modules_2/stable_audio_tools/configs/model_configs/autoencoders/stable_audio_2_0_vae_gnse_ds_1600_dim_64_causal.json",
+  "model": {
+    "name": "GNSE-T2",
+    "args": {
+      "seq_len": 240,
+      "audio_embed_dim": 64,
+      "video_embed_dim": 146,
+      "condition_merge": true,
+      "vision_aggregation": true,
+      "d_aggregate": 768,
+      "num_heads_aggregate": 8,
+      "num_layers_aggregate": 3,
+      "num_aggregated_tokens": 1,
+      "grid_feature_length": 84,
+      "spatial_ds_rate": 2,
+      "aggregate_trans_architecture": "sdpa",
+      "aggregation_method": "self",
+      "diffusion_type": "ect",
+      "diffusion_batch_mul": 4,
+      "label_drop_prob": 0.1,
+      "noise_augmentation": true,
+      "noise_aug_max": 0.3,
+      "trans_cfg_dropout_prob": 0.1,
+      "ect_q": 2.0,
+      "ect_k": 8.0,
+      "ect_c": 0.06,
+      "ect_b": 1.0
+    }
+  },
+  "dino": {
+    "architecture": "dinov2_vits14_reg",
+    "precision": "float16",
+    "feature_dim": 384,
+    "keep_aspect": true,
+    "resize_grid_factor": 2,
+    "validated_uint8": false,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "sampling": {
+    "noncausal_right_margin_latents": 0,
+    "context_mode": "none",
+    "measure_latency": true,
+    "vision_aggregation": true,
+    "audio_pretraining": false,
+    "trans_cfg_scale": 4.0,
+    "cfg_schedule": "constant",
+    "diff_cfg_scale": 1.0,
+    "temperature": 1.0,
+    "sigma_min": 0.002,
+    "sigma_max": 80.0,
+    "rho": 7.0,
+    "S_churn": 0.0,
+    "S_min": 10.0,
+    "S_max": 0.0,
+    "S_noise": 1.0,
+    "inference_noise": 0.1
+  }
+}

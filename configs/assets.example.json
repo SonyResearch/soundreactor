@@ -1,0 +1,18 @@
+{
+  "ogame": {
+    "ema": "ogame/ema.pt",
+    "pca": "ogame/pca.pth",
+    "stats": "ogame/z_stats.pt",
+    "vae": "ogame/sr_noncausal_causal_ds_1600_dim_64.ckpt",
+    "dino_repo": "shared/dinov2-0/repo",
+    "dino_weights": "shared/dinov2-0/weights.pth"
+  },
+  "vggsound": {
+    "ema": "vggsound/ema.pt",
+    "pca": "vggsound/pca.pth",
+    "stats": "vggsound/z_stats.pt",
+    "vae": "vggsound/sr_causal_ds_1600_dim_64.ckpt",
+    "dino_repo": "shared/dinov2-0/repo",
+    "dino_weights": "shared/dinov2-0/weights.pth"
+  }
+}

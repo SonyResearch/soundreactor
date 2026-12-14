@@ -1,0 +1,12 @@
+{
+  "ogame": {
+    "vae": "../assets/ogame/sr_noncausal_causal_ds_1600_dim_64.ckpt",
+    "dino_repo": "../assets/shared/dinov2-0/repo",
+    "dino_weights": "../assets/shared/dinov2-0/weights.pth"
+  },
+  "vggsound": {
+    "vae": "../assets/vggsound/sr_causal_ds_1600_dim_64.ckpt",
+    "dino_repo": "../assets/shared/dinov2-0/repo",
+    "dino_weights": "../assets/shared/dinov2-0/weights.pth"
+  }
+}
